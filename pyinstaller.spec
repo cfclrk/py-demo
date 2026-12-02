@@ -5,18 +5,17 @@
 PyInstaller creates a native binary (with a bundled Python interpreter) from a python
 project. This file specifies how PyInstaller should create a binary for this project.
 
-Note: You must run ``pip install .`` to create project metadata before running
-pyinstaller. Project metadata is the stuff in a ``.egg_info`` directory, and this spec
-loads those files into the binary.
+Note: The project must be installed (``uv sync``) before running pyinstaller. This spec
+copies the installed project metadata (the ``.dist-info`` directory) into the binary,
+which is where ``py_demo.__version__`` comes from at runtime.
 """
-import configparser
+import tomllib
 
 from PyInstaller.utils.hooks import copy_metadata
 
-# Get the project name from setup.cfg
-config = configparser.ConfigParser()
-config.read("setup.cfg")
-PROJECT_NAME = config["metadata"]["name"]
+# Get the project name from pyproject.toml
+with open("pyproject.toml", "rb") as f:
+    PROJECT_NAME = tomllib.load(f)["project"]["name"]
 
 # The project module should always be the same as the project name, but with underscores
 # instead of dashes if there are any.
@@ -27,7 +26,7 @@ BLOCK_CIPHER = None
 
 
 a = Analysis(
-    [f"src/{PROJECT_MODULE_NAME}/main.py"],
+    [f"src/{PROJECT_MODULE_NAME}/cli.py"],
     binaries=[],
     datas=[
         *copy_metadata(PROJECT_NAME),

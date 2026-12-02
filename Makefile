@@ -1,45 +1,34 @@
 PROJECT_DIR = src
 PYPI_URL ?= https://upload.pypi.org/legacy/
 
-.PHONY: dev
-dev:
-	pip install -e .[dev]
-
 .PHONY: test
 test:
-	flake8 "${PROJECT_DIR}" tests
-	mypy "${PROJECT_DIR}" tests
-	black --check .
-	isort **/*.py --check-only
-	pytest tests
+	uv run ruff check .
+	uv run ruff format --check .
+	uv run mypy "${PROJECT_DIR}" tests
+	uv run pytest tests
 
 .PHONY: format
 format:
-	black --target-version py38 .
-	isort **/*.py
+	uv run ruff check --select I --fix .
+	uv run ruff format .
 
-.PHONY: wheel
-wheel:
-	pip install wheel
-	python setup.py bdist_wheel
+.PHONY: dist
+dist:
+	uv build --clear
 
+# Authentication: in GitHub Actions, uv uses PyPI trusted publishing automatically.
+# Locally, set UV_PUBLISH_TOKEN to a PyPI API token.
 .PHONY: pypi
-pypi: wheel
-	@echo "Deploying wheel to ${PYPI_URL}"
-	pip install twine
-	@twine upload \
-	  -u $$PYPI_USERNAME \
-	  -p $$PYPI_PASSWORD \
-	  --repository-url ${PYPI_URL} \
-	  dist/*.whl
+pypi: dist
+	@echo "Publishing to ${PYPI_URL}"
+	uv publish --publish-url ${PYPI_URL} dist/*.whl dist/*.tar.gz
 
 .PHONY: binary
 binary:
-	pip install pyinstaller
-	pyinstaller pyinstaller.spec
+	uv run --with pyinstaller pyinstaller pyinstaller.spec
 
 .PHONY: clean
 clean:
-	rm -rf build dist .mypy_cache .pytest_cache
-	find . -name __pycache__ -type d -exec rm -r {} ";"
-	find . -name .mypy_cache -type d -exec rm -r {} ";"
+	rm -rf build dist .mypy_cache .pytest_cache .ruff_cache
+	find . -path ./.venv -prune -o -name __pycache__ -type d -prune -exec rm -r {} +
