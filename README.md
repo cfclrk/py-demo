@@ -3,8 +3,7 @@
 # py-demo
 
 A minimal python project to demonstrate what I think are best practices for
-python project structure, deployment, testing, etc. I am trying to document
-design decisions in the [wiki](https://github.com/cfclrk/py-demo/wiki).
+python project structure, deployment, testing, etc.
 
 Features include:
 
