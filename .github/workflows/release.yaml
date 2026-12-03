@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v7
 
       - name: Setup uv and install python
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Run uv sync
         run: uv sync --locked
@@ -61,7 +61,7 @@ jobs:
         uses: actions/checkout@v7
 
       - name: Setup uv and install python
-        uses: astral-sh/setup-uv@v10
+        uses: astral-sh/setup-uv@v10.4.2
 
       - name: Check tag matches project version
         run: |
