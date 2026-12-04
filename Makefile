@@ -1,5 +1,10 @@
 PROJECT_DIR = src
 PYPI_URL ?= https://upload.pypi.org/legacy/
+PYTHON_VERSION := $(shell cat .python-version)
+
+# Platforms to build native executables for. Use SCIE_PLATFORMS=current to build only
+# for this machine, which produces dist/py-demo instead of dist/py-demo-<platform>.
+SCIE_PLATFORMS ?= linux-x86_64 linux-aarch64 macos-x86_64 macos-aarch64
 
 .PHONY: test
 test:
@@ -25,8 +30,20 @@ pypi: dist
 	uv publish --publish-url ${PYPI_URL} dist/*.whl dist/*.tar.gz
 
 .PHONY: binary
+# Build self-contained executables (scies) that embed a Python interpreter. Since this
+# project is pure Python, executables for every platform can be built on any machine.
 binary:
-	uv run --with pyinstaller pyinstaller pyinstaller.spec
+	uv build --wheel --clear --out-dir build/wheel
+	rm -f dist/py-demo dist/py-demo-*
+	uv run pex build/wheel/*.whl \
+	  --console-script py-demo \
+	  --venv \
+	  --scie eager \
+	  --scie-only \
+	  --scie-pbs-stripped \
+	  --scie-python-version ${PYTHON_VERSION} \
+	  $(addprefix --scie-platform ,${SCIE_PLATFORMS}) \
+	  --output-file dist/py-demo
 
 .PHONY: clean
 clean:

@@ -7,7 +7,7 @@ python project structure, deployment, testing, etc.
 
 Features include:
 
-- Create a binary using [Pyinstaller](https://pyinstaller.org)
+- Create self-contained executables for Linux and macOS using [pex](https://docs.pex-tool.org) and [scie](https://github.com/a-scie/jump)
 - Correctly handle data files
 - GitHub Actions to test and [release](https://github.com/cfclrk/py-demo/releases)
 

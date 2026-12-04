@@ -16,6 +16,7 @@ py-demo = "py_demo.cli:cli"
 [dependency-groups]
 dev = [
     "mypy",
+    "pex>=2.107.4",
     "pytest",
     "ruff",
 ]

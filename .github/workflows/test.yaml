@@ -40,8 +40,8 @@ jobs:
       - name: Lint, type check, and test
         run: make test
 
-      - name: Build binary
-        run: make binary
+      - name: Build binary for this platform
+        run: make binary SCIE_PLATFORMS=current
 
       - name: Smoke test binary
         run: ./dist/py-demo --foo bar

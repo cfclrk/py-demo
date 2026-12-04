@@ -8,17 +8,9 @@ permissions:
 
 jobs:
   binary:
-    name: Build binary (${{ matrix.os }})
-
-    runs-on: ${{ matrix.os }}
-
-    strategy:
-      matrix:
-        include:
-          - os: ubuntu-latest
-            asset: py-demo-Linux-x86_64
-          - os: macos-latest
-            asset: py-demo-Darwin-arm64
+    name: Build binaries
+    # Builds executables for all platforms; see SCIE_PLATFORMS in the Makefile.
+    runs-on: ubuntu-latest
 
     steps:
       - uses: actions/checkout@v7
@@ -29,19 +21,16 @@ jobs:
       - name: Run uv sync
         run: uv sync --locked
 
-      - name: Build binary
+      - name: Build binaries
         run: make binary
 
       - name: Smoke test binary
-        run: ./dist/py-demo --foo bar
-
-      - name: Rename binary
-        run: mv dist/py-demo "dist/${{ matrix.asset }}"
+        run: ./dist/py-demo-linux-x86_64 --foo bar
 
       - uses: actions/upload-artifact@v7
         with:
-          name: ${{ matrix.asset }}
-          path: dist/${{ matrix.asset }}
+          name: binaries
+          path: dist/py-demo-*
           if-no-files-found: error
 
   pypi:

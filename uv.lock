@@ -164,6 +164,16 @@ wheels = [
 ]
 
 [[package]]
+name = "pex"
+version = "2.107.4"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/00/03/6bbe221cd6d72f8a728b11cc50ad4055ab35dad33bd0a7d04e45d97b30f0/pex-2.107.4.tar.gz", hash = "sha256:7b00bb7002f00fa1b4a269370d0ecad6bfe6de40c203ce2bedf977bb7f6d02cb", size = 5590513, upload-time = "2026-12-03T07:14:18.99Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/21/39/bb6a03c6f2531489903c2c66283fb5067f5b2b35bef5be320e46bcd499d4/pex-2.107.4-py2.py35.py36.py37.py38.py39.py310.py311-none-any.whl", hash = "sha256:a925b48927aa87d1e6afb62a4649535ca51fe2b76d6b87f1d2e6704d8293528d", size = 4276276, upload-time = "2026-12-03T07:14:15.022Z" },
+    { url = "https://files.pythonhosted.org/packages/f0/ad/94b70486d25d310f06b65bc4eabf60e7e91864ab8874ea74e528a8a51de4/pex-2.107.4-py3.py312-none-any.whl", hash = "sha256:a98076140128f6b2cc7fef8567ecd668cf5575af982e130446f8d658af9417fa", size = 2102139, upload-time = "2026-12-03T07:14:17.237Z" },
+]
+
+[[package]]
 name = "pluggy"
 version = "1.7.0"
 source = { registry = "https://pypi.org/simple" }
@@ -180,6 +190,7 @@ source = { editable = "." }
 [package.dev-dependencies]
 dev = [
     { name = "mypy" },
+    { name = "pex" },
     { name = "pytest" },
     { name = "ruff" },
 ]
@@ -189,6 +200,7 @@ dev = [
 [package.metadata.requires-dev]
 dev = [
     { name = "mypy" },
+    { name = "pex", specifier = ">=2.107.4" },
     { name = "pytest" },
     { name = "ruff" },
 ]
