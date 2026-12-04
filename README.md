@@ -7,8 +7,8 @@ python project structure, deployment, testing, etc.
 
 Features include:
 
-- Create a binary using [Pyinstaller](https://pyinstaller.org)
 - Correctly handle data files
+- Create a binary using [Pyinstaller](https://pyinstaller.org)
 - GitHub Actions to test and [release](https://github.com/cfclrk/py-demo/releases)
 
 ## Installation
@@ -23,13 +23,13 @@ Here are three options for installation.
       uv sync
       ```
 
-2. **From PyPI** (requires Python 3.15+). Use `pip` to install the latest [release](https://pypi.org/project/py-demo/)  from PyPI:
+2. **From PyPI** (requires Python 3.15+). Install the latest [release on PyPI](https://pypi.org/project/py-demo/):
 
       ```shell
       uv tool install py-demo
       ```
 
-3. **Standalone binary**. No local Python installation is needed. Download a binary from the [releases](https://github.com/cfclrk/py-demo/releases) page.
+3. **Standalone binary**. No local Python installation is needed. Download a binary for your system from the [releases](https://github.com/cfclrk/py-demo/releases) page.
 
 ## Example
 
